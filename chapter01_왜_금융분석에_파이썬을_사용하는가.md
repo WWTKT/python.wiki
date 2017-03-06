@@ -112,3 +112,84 @@ Out[9]: 0.0
 
 ### 1-2-2 기술 발전으로 인한 변화
 
+> 기술 혁신은 파생상품 시장의 효율성 증대에 지대한 공헌을 하였다. 트레이딩 기술 혁신으로 오늘날 유렉스 `Eurex`시장의 체결 속도는 10년 전보다 더욱 빨라지고 거래량과 호가 제출도 증가하였다. 파생상품 거래소와 정산소에서 끊임 없이 IT에 투자했기에 이런 놀라운 변화가 가능했다.
+
+---
+
+## 1-3 금융공학을 위한 파이썬
+- 금융 분야의 기술 특징
+	- 금융산업의 기술 비용
+	- 새로운 비즈니스와 혁신을 가능하게 하는 기술
+	- 금융산업의 진입 장벽으로서의 기술과 전문 인력
+	- 증가하는 속도와 빈도, 정보의 양
+	- 실시간 분석의 증가
+
+---
+
+### 1-3-1 금융과 파이썬 문법
+- 문법: 파이썬 문법은 수학 문법과 유사
+- 수식 변환: 모든 수학 또는 알고리즘 서술문은 한 줄의 파이썬 코드로 변환 가능
+- 벡터화: 100,000번의 계산을 코드 한줄로 가능 (NumPy)
+
+- 영어, 수학과 더불어 파이썬이 가진 특징
+	- 영어는 과학이나 금융의 문제를 이야기하고 서술하기에 좋다.
+	- 수학은 추상적 모델링, 알고리즘 기타 복잡한 문제를 상세하고 정확하게 기술하는데 적당하다.
+	- 파이썬은 추상적 모델링, 알고리즘 기타 복잡한 문제를 기술적으로 구현하기에 좋다.
+
+---
+
+### 1-3-2 파이썬의 효율성과 생산성
+- 파이썬의 고수준 유용성
+	- 효율성
+	- 생산성
+	- 품질
+
+- 빠른 결과 도출
+- 성능 개선 가능
+	- 패러다임
+	- 컴파일
+	- 병렬화
+
+---
+
+- 성능 개선 가능
+```python
+In [2]: loops = 25000000
+In [3]: from math import *
+In [4]: a = range(1, loops)
+In [5]: def f(x):
+   ...:     return 3 * log(x) + cos(x) ** 2
+In [6]: %timeit r = [f(x) for x in a]
+1 loop, best of 3: 12.4 s per loop
+
+In [7]: import numpy as np
+In [8]: a = np.arange(1, loops)
+In [9]: %timeit r = 3 * np.log(a) + np.cos(a) ** 2
+1 loop, best of 3: 1.27 s per loop
+
+In [10]: import numexpr as ne
+In [11]: ne.set_num_threads(1)
+In [12]: f = '3 * log(a) + cos(a) ** 2'
+In [13]: %timeit r = ne.evaluate(f)
+1 loop, best of 3: 776 ms per loop
+```
+
+---
+
+### 1-3-3 시제품 제작에서 제품 생산까지
+- 오늘날 국제 금융기관의 개발 과정은 보통 2단계
+	- 비효율성
+	- 다양한 기술
+	- 레거시 코드
+- 파이썬을 사용하면 시제품 개발 단계에서 최종 코드까지 연속적인 개발이 가능
+
+
+---
+## One more thing
+- [위키독스](https://wikidocs.net/book/1)
+- [코드아카데미](https://www.codecademy.com/ko/tracks/python-ko)
+- [헬로월드](http://tryhelloworld.co.kr/courses/파이썬-입문)
+- [인프런](https://www.inflearn.com/?s=파이썬&post_type=course)
+
+
+> Life is too short, you need Python
